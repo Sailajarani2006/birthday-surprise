@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="twilightSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#694d8c"/>
+      <stop offset="48%" stop-color="#b788c9"/>
+      <stop offset="100%" stop-color="#f7bdd6"/>
+    </linearGradient>
+    <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5d4d7a"/>
+      <stop offset="100%" stop-color="#3c3056"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8c9" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#ffd27d" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffd27d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#twilightSky)"/>
+
+  <!-- Stars -->
+  <g fill="#fff8e8" opacity="0.8">
+    <circle cx="120" cy="70" r="2"/>
+    <circle cx="265" cy="48" r="2.5"/>
+    <circle cx="480" cy="65" r="2"/>
+    <circle cx="620" cy="45" r="3"/>
+    <circle cx="710" cy="110" r="2"/>
+    <circle cx="370" cy="112" r="1.8"/>
+  </g>
+
+  <!-- Fairy Light String -->
+  <path d="M0 115 Q200 185 410 140 T800 120" fill="none" stroke="#fff0d1" stroke-width="2" opacity="0.55"/>
+  <g filter="url(#glowBlur)" opacity="0.8">
+    <circle cx="95" cy="140" r="18" fill="#ffe599"/>
+    <circle cx="205" cy="158" r="18" fill="#ffe599"/>
+    <circle cx="325" cy="152" r="18" fill="#ffd1e3"/>
+    <circle cx="450" cy="135" r="18" fill="#ffe599"/>
+    <circle cx="580" cy="128" r="18" fill="#ffe599"/>
+    <circle cx="695" cy="126" r="18" fill="#ffd1e3"/>
+  </g>
+  <g fill="#fffbe6">
+    <circle cx="95" cy="140" r="5"/>
+    <circle cx="205" cy="158" r="5"/>
+    <circle cx="325" cy="152" r="5"/>
+    <circle cx="450" cy="135" r="5"/>
+    <circle cx="580" cy="128" r="5"/>
+    <circle cx="695" cy="126" r="5"/>
+  </g>
+
+  <!-- Blossom Branches -->
+  <path d="M0 60 Q140 90 250 38" fill="none" stroke="#4f3654" stroke-width="6" stroke-linecap="round"/>
+  <path d="M800 85 Q650 110 560 46" fill="none" stroke="#4f3654" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#ffd2e6" opacity="0.92">
+    <circle cx="70" cy="70" r="16"/><circle cx="110" cy="64" r="13"/><circle cx="152" cy="76" r="15"/>
+    <circle cx="195" cy="58" r="14"/><circle cx="235" cy="42" r="12"/>
+    <circle cx="730" cy="92" r="16"/><circle cx="685" cy="86" r="14"/><circle cx="635" cy="78" r="15"/>
+    <circle cx="595" cy="58" r="12"/>
+  </g>
+
+  <!-- Garden Ground -->
+  <path d="M0 400 Q400 365 800 400 L800 600 L0 600 Z" fill="url(#meadowGrad)"/>
+
+  <!-- Cozy Picnic Blanket -->
+  <polygon points="150,550 265,425 565,425 660,550" fill="#fff5ec"/>
+  <polygon points="180,536 276,435 554,435 634,536" fill="#ffd9e8" opacity="0.45"/>
+
+  <!-- Glowing Vintage Lantern -->
+  <circle cx="325" cy="425" r="95" fill="url(#lanternGlow)"/>
+  <g transform="translate(298, 365)">
+    <path d="M16 14 Q27 -4 38 14" fill="none" stroke="#d4af37" stroke-width="3"/>
+    <rect x="6" y="14" width="42" height="10" rx="4" fill="#d4af37"/>
+    <rect x="10" y="24" width="34" height="54" rx="4" fill="#fff4b8" stroke="#d4af37" stroke-width="3"/>
+    <ellipse cx="27" cy="52" rx="8" ry="14" fill="#ffffff"/>
+    <rect x="6" y="78" width="42" height="10" rx="4" fill="#d4af37"/>
+  </g>
+
+  <!-- Picnic Basket & Cushions -->
+  <rect x="415" y="405" width="94" height="62" rx="12" fill="#d9a57e"/>
+  <rect x="410" y="398" width="104" height="16" rx="8" fill="#c28b63"/>
+  <ellipse cx="242" cy="474" rx="34" ry="18" fill="#e5d4ff"/>
+  <ellipse cx="520" cy="488" rx="34" ry="18" fill="#ffc4dc"/>
+
+  <!-- Drifting Sakura Petals -->
+  <g fill="#ffd6e7" opacity="0.85">
+    <ellipse cx="165" cy="245" rx="7" ry="4" transform="rotate(24 165 245)"/>
+    <ellipse cx="420" cy="230" rx="8" ry="4" transform="rotate(-18 420 230)"/>
+    <ellipse cx="535" cy="290" rx="7" ry="4" transform="rotate(35 535 290)"/>
+    <ellipse cx="255" cy="315" rx="6" ry="3.5" transform="rotate(-30 255 315)"/>
+    <ellipse cx="640" cy="260" rx="8" ry="4" transform="rotate(15 640 260)"/>
+  </g>
+</svg>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ❤️ | A Special Surprise</title>
+  <meta
+    name="description"
+    content="A dreamy, romantic, interactive birthday celebration website filled with wishes, memories, music, and surprises."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Poppins, Playfair Display & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-pink"></div>
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-gold"></div>
+    <div class="ambient-orb orb-cream"></div>
+  </div>
+
+  <!-- Global Celebration Confetti & Hearts Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Navigation Bar -->
+  <nav class="floating-nav glass-pill" aria-label="Birthday sections">
+    <a href="#welcome" class="nav-link active" data-section="welcome">Welcome</a>
+    <a href="#celebration" class="nav-link" data-section="celebration">Cake</a>
+    <a href="#gallery" class="nav-link" data-section="gallery">Gallery</a>
+    <a href="#timeline" class="nav-link" data-section="timeline">Memories</a>
+    <a href="#letter" class="nav-link" data-section="letter">Letter</a>
+    <a href="#surprise" class="nav-link" data-section="surprise">Surprise</a>
+    <a href="#final-wish" class="nav-link" data-section="final-wish">Wish</a>
+    <a href="/create" class="nav-link nav-cta-create server-only">Create Link ✨</a>
+  </nav>
+
+  <!-- Floating Music & Sound Effects Controller -->
+  <div class="audio-dock glass-pill" role="region" aria-label="Music and sound controls">
+    <button
+      id="music-toggle-btn"
+      class="audio-btn"
+      type="button"
+      aria-label="Play background birthday music"
+      aria-pressed="false"
+    >
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span class="music-icon" aria-hidden="true">🎵</span>
+      <span class="audio-btn-label" id="music-status-label">Play Music</span>
+    </button>
+    <div class="audio-divider" aria-hidden="true"></div>
+    <button
+      id="sfx-toggle-btn"
+      class="audio-btn sfx-btn"
+      type="button"
+      aria-label="Toggle sound effects"
+      aria-pressed="true"
+      title="Toggle celebration sound effects"
+    >
+      <span id="sfx-icon" aria-hidden="true">🔔</span>
+      <span class="sfx-label">SFX On</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. WELCOME PAGE                                                       -->
+  <!-- ===================================================================== -->
+  <header id="welcome" class="section welcome-section">
+    <canvas id="welcome-canvas" aria-hidden="true"></canvas>
+
+    <!-- Decorative Floating Balloons & Sparkles -->
+    <div class="balloons-layer" aria-hidden="true">
+      <div class="balloon balloon-1"></div>
+      <div class="balloon balloon-2"></div>
+      <div class="balloon balloon-3"></div>
+      <div class="balloon balloon-4"></div>
+      <div class="balloon balloon-5"></div>
+    </div>
+
+    <div class="sparkles-layer" aria-hidden="true">
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">✦</span>
+      <span class="sparkle s4">❤</span>
+      <span class="sparkle s5">✧</span>
+      <span class="sparkle s6">✦</span>
+      <span class="sparkle s7">❤</span>
+      <span class="sparkle s8">✧</span>
+    </div>
+
+    <div class="welcome-card glass-card">
+      <p class="eyebrow" id="welcome-eyebrow">✨ A Celebration Made With Love ✨</p>
+      <h1 class="welcome-headline" id="welcome-headline">
+        A Special Day for Someone Special ❤️
+      </h1>
+      <div class="recipient-showcase">
+        <span class="flourish" aria-hidden="true">~</span>
+        <span class="recipient-name script-font" id="welcome-name">PRIYAAA</span>
+        <span class="flourish" aria-hidden="true">~</span>
+      </div>
+      <p class="welcome-subtitle" id="welcome-subtitle">
+        Every laugh we've shared, every quiet moment, and every dream ahead — today is all about celebrating the wonderful light you bring into this world.
+      </p>
+      <div class="welcome-actions">
+        <button id="open-surprise-btn" class="glow-btn primary-btn" type="button">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span id="welcome-btn-text">Open Your Surprise 🎁</span>
+        </button>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll gently to explore</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 2. BIRTHDAY CELEBRATION SECTION                                     -->
+    <!-- =================================================================== -->
+    <section id="celebration" class="section celebration-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-pill" id="celebration-badge">🎂 Make a Birthday Wish</span>
+          <h2 class="section-title" id="celebration-heading">
+            Happy Birthday, <span class="highlight-name script-font" id="celebration-name">PRIYAAA</span>! 🎂
+          </h2>
+          <p class="section-subtitle" id="celebration-wishes">
+            Today the universe celebrates the day you arrived and made life brighter, softer, and infinitely more magical.
+          </p>
+        </div>
+
+        <div class="celebration-stage glass-card reveal-on-scroll">
+          <!-- Animated Layered Birthday Cake -->
+          <div class="cake-wrapper" id="cake-wrapper">
+            <div class="cake-aura" aria-hidden="true"></div>
+
+            <!-- Interactive Candles Container (populated via JS) -->
+            <div class="candles-row" id="candles-row" aria-label="Birthday candles"></div>
+
+            <!-- Cake Tiers -->
+            <div class="cake" aria-label="Animated birthday cake">
+              <div class="cake-tier tier-top">
+                <div class="icing-drip">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-sprinkles"></div>
+              </div>
+              <div class="cake-tier tier-middle">
+                <div class="icing-drip">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="gold-pearls"></div>
+              </div>
+              <div class="cake-tier tier-bottom">
+                <div class="icing-drip">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-ribbon"></div>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <!-- Wish Interactive Panel -->
+          <div class="wish-panel">
+            <p class="wish-status-text" id="wish-status-text">
+              The candles are glowing warmly — tap below to blow them out and make your birthday wish!
+            </p>
+            <div class="wish-buttons">
+              <button id="make-wish-btn" class="glow-btn primary-btn" type="button">
+                <span class="btn-shimmer" aria-hidden="true"></span>
+                <span id="make-wish-label">Make a Wish ✨</span>
+              </button>
+              <button id="relight-btn" class="glass-btn hidden" type="button">
+                <span id="relight-label">Relight Candles 🕯️</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MEMORIES GALLERY                                                 -->
+    <!-- =================================================================== -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-pill" id="gallery-eyebrow">📸 Captured Forever</span>
+          <h2 class="section-title" id="gallery-title">Memories Gallery</h2>
+          <p class="section-subtitle" id="gallery-subtitle">
+            Little snapshots of time I hold close to my heart — click any memory to view it up close.
+          </p>
+        </div>
+
+        <div class="gallery-filters reveal-on-scroll" role="tablist" aria-label="Filter memories">
+          <button class="filter-chip active" type="button" data-filter="all" role="tab" aria-selected="true">
+            All Memories ✨
+          </button>
+          <button class="filter-chip" type="button" data-filter="Polaroid" role="tab" aria-selected="false">
+            Polaroids 📷
+          </button>
+          <button class="filter-chip" type="button" data-filter="Moments" role="tab" aria-selected="false">
+            Memory Cards 🌸
+          </button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. OUR BEAUTIFUL MEMORIES (TIMELINE)                                -->
+    <!-- =================================================================== -->
+    <section id="timeline" class="section timeline-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-pill" id="timeline-eyebrow">🕰️ Through Every Season</span>
+          <h2 class="section-title" id="timeline-title">Our Beautiful Memories</h2>
+          <p class="section-subtitle" id="timeline-subtitle">
+            Every chapter with you becomes my favorite story.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-line" aria-hidden="true"></div>
+          <div class="timeline-items" id="timeline-items">
+            <!-- Populated dynamically from js/config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. PERSONAL BIRTHDAY LETTER                                         -->
+    <!-- =================================================================== -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-pill" id="letter-eyebrow">💌 Written From The Heart</span>
+          <h2 class="section-title" id="letter-title">A Personal Birthday Letter</h2>
+          <p class="section-subtitle" id="letter-subtitle">
+            Some feelings deserve to be kept in words forever.
+          </p>
+        </div>
+
+        <div class="letter-stage reveal-on-scroll">
+          <!-- Closed Envelope View -->
+          <div class="envelope-card glass-card" id="envelope-card">
+            <div class="envelope-visual" aria-hidden="true">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter-peek">
+                <span>For <strong id="envelope-recipient">PRIYAAA</strong> ❤️</span>
+              </div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal">❤</div>
+            </div>
+            <p class="envelope-hint">Sealed with warmth, gratitude, and heartfelt wishes</p>
+            <button id="read-letter-btn" class="glow-btn primary-btn" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span id="read-letter-label">Read My Special Message ❤️</span>
+            </button>
+          </div>
+
+          <!-- Open Letter Paper View -->
+          <article class="letter-paper hidden" id="letter-paper" aria-live="polite">
+            <div class="letter-paper-header">
+              <span class="letter-date-stamp">✨ Birthday Keepsake ✨</span>
+              <div class="letter-controls">
+                <button id="skip-typewriter-btn" class="mini-pill-btn" type="button">
+                  Show All
+                </button>
+                <button id="replay-letter-btn" class="mini-pill-btn" type="button">
+                  Replay ✍️
+                </button>
+              </div>
+            </div>
+            <h3 class="letter-salutation script-font" id="letter-salutation">
+              Dearest PRIYAAA,
+            </h3>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-footer hidden" id="letter-footer">
+              <p class="letter-closing" id="letter-closing">With all my love, today and always,</p>
+              <p class="letter-signature script-font" id="letter-signature">Forever Yours ❤️</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. SURPRISE SECTION                                                 -->
+    <!-- =================================================================== -->
+    <section id="surprise" class="section surprise-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-pill" id="surprise-eyebrow">🎁 Just One More Thing</span>
+          <h2 class="section-title" id="surprise-title">Your Birthday Surprise</h2>
+          <p class="section-subtitle" id="surprise-subtitle">
+            I tucked something extra special inside this box. Tap it gently to unwrap your surprise!
+          </p>
+        </div>
+
+        <div class="surprise-stage glass-card reveal-on-scroll">
+          <!-- Interactive 3D-Styled Gift Box -->
+          <div class="gift-container" id="gift-container">
+            <button
+              id="gift-box-btn"
+              class="gift-box"
+              type="button"
+              aria-label="Open your birthday surprise gift box"
+              aria-expanded="false"
+            >
+              <div class="gift-glow" aria-hidden="true"></div>
+              <div class="gift-sparkles" aria-hidden="true">
+                <span>✦</span><span>❤</span><span>✧</span><span>✦</span>
+              </div>
+              <div class="gift-lid">
+                <div class="gift-bow">
+                  <span class="bow-loop left"></span>
+                  <span class="bow-loop right"></span>
+                  <span class="bow-knot"></span>
+                </div>
+                <div class="lid-ribbon"></div>
+              </div>
+              <div class="gift-base">
+                <div class="base-ribbon-v"></div>
+                <div class="base-ribbon-h"></div>
+              </div>
+            </button>
+            <p class="gift-prompt" id="gift-prompt">Click the gift box to open ✨</p>
+          </div>
+
+          <!-- Revealed Surprise Content -->
+          <div class="surprise-reveal hidden" id="surprise-reveal">
+            <div class="surprise-hearts-burst" aria-hidden="true">💖 ✨ 💝 ✨ 💖</div>
+            <h3 class="surprise-reveal-title" id="surprise-reveal-title">
+              A Keepsake Full of Love & Wishes 💖
+            </h3>
+            <p class="surprise-reveal-body" id="surprise-reveal-body"></p>
+
+            <div class="surprise-photos" id="surprise-photos">
+              <!-- Populated dynamically from js/config.js -->
+            </div>
+
+            <div class="surprise-vouchers-wrap">
+              <h4 class="vouchers-heading">Tap to Claim Your Birthday Promises ✨</h4>
+              <div class="surprise-vouchers" id="surprise-vouchers">
+                <!-- Populated dynamically from js/config.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. FINAL BIRTHDAY WISH                                              -->
+    <!-- =================================================================== -->
+    <section id="final-wish" class="section final-section">
+      <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+      <div class="final-floating-hearts" aria-hidden="true">
+        <span>❤</span><span>✦</span><span>💖</span><span>✧</span><span>❤</span><span>🌟</span>
+      </div>
+
+      <div class="container final-container">
+        <div class="final-card glass-card reveal-on-scroll">
+          <span class="section-pill dark-pill" id="final-eyebrow">🌟 Forever & Always</span>
+          <blockquote class="final-quote" id="final-quote">
+            "May your life always be filled with happiness, love, success and endless beautiful memories. You deserve all the happiness in the world. Happy Birthday! ❤️"
+          </blockquote>
+          <p class="final-signature script-font" id="final-signature">
+            Made with endless love for PRIYAAA ✨
+          </p>
+
+          <div class="final-actions">
+            <button id="launch-fireworks-btn" class="glow-btn primary-btn" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span>Launch Fireworks 🎆</span>
+            </button>
+            <a href="#welcome" class="glass-btn dark-glass-btn">
+              Replay From Beginning ↑
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>
+            Crafted for <span id="footer-name">PRIYAAA</span> •
+            <button id="open-personalize-btn" class="footer-link-btn" type="button">
+              ✨ Personalize Names & Message
+            </button>
+            <span class="server-only">
+              •
+              <a href="/create" class="footer-link-btn">🎁 Create & Share With Photos</a>
+            </span>
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO LIGHTBOX MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="lightbox"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="lightbox-dialog glass-card">
+      <button id="lightbox-close" class="modal-close-btn" type="button" aria-label="Close photo view">
+        ✕
+      </button>
+      <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous photo">
+        ‹
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption>
+          <span class="lightbox-date" id="lightbox-date"></span>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </figcaption>
+      </figure>
+      <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next photo">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OPTIONAL QUICK PERSONALIZER MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="personalize-modal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="personalize-title"
+  >
+    <div class="personalize-dialog glass-card">
+      <button id="personalize-close" class="modal-close-btn" type="button" aria-label="Close personalizer">
+        ✕
+      </button>
+      <h3 id="personalize-title" class="personalize-title">✨ Quick Personalize</h3>
+      <p class="personalize-note">
+        Preview custom names and wishes right here (saved in your browser), or edit
+        <code>js/config.js</code> to update photos, dates, and timeline stories permanently.
+      </p>
+      <form id="personalize-form" class="personalize-form">
+        <label>
+          Birthday Person's Name
+          <input type="text" id="input-recipient" maxlength="40" required />
+        </label>
+        <label>
+          Your Signature / Sender Name
+          <input type="text" id="input-sender" maxlength="40" required />
+        </label>
+        <label>
+          Birthday Celebration Wish
+          <textarea id="input-wish" rows="3" maxlength="320"></textarea>
+        </label>
+        <div class="personalize-actions">
+          <button type="submit" class="glow-btn primary-btn">Apply Changes ✨</button>
+          <button type="button" id="reset-personalize-btn" class="glass-btn">Reset Default</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOT FOUND OVERLAY (For unknown /b/:slug URLs)                        -->
+  <!-- ===================================================================== -->
+  <div id="not-found-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="personalize-dialog glass-card" style="text-align: center;">
+      <h3 class="personalize-title">Birthday Page Not Found 🎂</h3>
+      <p class="personalize-note">
+        We couldn't find a saved birthday surprise at this link. You can create a brand new personalized surprise or view the showcase celebration!
+      </p>
+      <div class="personalize-actions" style="justify-content: center;">
+        <a href="/create" class="glow-btn primary-btn" style="text-decoration: none;">Create New Surprise 🎁</a>
+        <a href="/" class="glass-btn">View Showcase ❤️</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (works seamlessly via both file:// and HTTP servers) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

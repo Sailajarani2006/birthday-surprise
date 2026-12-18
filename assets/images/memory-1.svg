@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4e6"/>
+      <stop offset="48%" stop-color="#ffd9e8"/>
+      <stop offset="100%" stop-color="#eadbff"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="72%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffd6a5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd6a5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tableGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8c3b0"/>
+      <stop offset="100%" stop-color="#c99b88"/>
+    </linearGradient>
+    <filter id="blurSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blurMild" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky1)"/>
+  <rect width="800" height="600" fill="url(#sunGlow)"/>
+
+  <!-- Dreamy Fairy Bokeh Lights -->
+  <g filter="url(#blurSoft)" opacity="0.65">
+    <circle cx="140" cy="110" r="42" fill="#ffe8a3"/>
+    <circle cx="240" cy="80" r="28" fill="#ffd6e7"/>
+    <circle cx="560" cy="95" r="38" fill="#fff0b8"/>
+    <circle cx="670" cy="150" r="48" fill="#ffd6e7"/>
+    <circle cx="430" cy="70" r="26" fill="#e5d4ff"/>
+  </g>
+  <g opacity="0.8">
+    <circle cx="140" cy="110" r="10" fill="#fffbe6"/>
+    <circle cx="290" cy="135" r="7" fill="#fffbe6"/>
+    <circle cx="560" cy="95" r="11" fill="#fffbe6"/>
+    <circle cx="655" cy="145" r="8" fill="#fffbe6"/>
+  </g>
+
+  <!-- Cafe Window Frame -->
+  <rect x="60" y="30" width="680" height="360" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="6"/>
+
+  <!-- Sunlit Wooden Cafe Table -->
+  <path d="M0 370 Q400 340 800 370 L800 600 L0 600 Z" fill="url(#tableGrad)"/>
+  <ellipse cx="400" cy="390" rx="340" ry="38" fill="#fff6eb" opacity="0.32"/>
+
+  <!-- Vase with Blush Pink Roses -->
+  <g transform="translate(555, 215)">
+    <path d="M35 90 Q18 150 26 178 L86 178 Q94 150 77 90 Z" fill="#fffaf5" stroke="#f0d9d0" stroke-width="2"/>
+    <path d="M54 92 L38 44 M58 92 L62 32 M64 92 L82 48" stroke="#7da37d" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="34" cy="64" rx="14" ry="7" transform="rotate(-25 34 64)" fill="#8ab08a"/>
+    <ellipse cx="78" cy="68" rx="14" ry="7" transform="rotate(28 78 68)" fill="#8ab08a"/>
+    <circle cx="38" cy="40" r="21" fill="#f7a8c4"/>
+    <circle cx="38" cy="38" r="12" fill="#ffd4e5"/>
+    <circle cx="62" cy="28" r="24" fill="#f48fb1"/>
+    <circle cx="62" cy="26" r="13" fill="#ffc4d9"/>
+    <circle cx="84" cy="47" r="19" fill="#f9bdd4"/>
+    <circle cx="84" cy="45" r="10" fill="#ffe3ee"/>
+  </g>
+
+  <!-- Left Coffee Cup & Saucer -->
+  <g transform="translate(175, 360)">
+    <ellipse cx="95" cy="122" rx="92" ry="22" fill="#a87c6e" opacity="0.24" filter="url(#blurMild)"/>
+    <ellipse cx="92" cy="112" rx="88" ry="22" fill="#fffdfb"/>
+    <ellipse cx="92" cy="109" rx="70" ry="15" fill="#f5e6e0"/>
+    <path d="M168 48 C198 48 198 92 162 92" fill="none" stroke="#fffdfb" stroke-width="11" stroke-linecap="round"/>
+    <path d="M30 42 L154 42 C152 98 128 112 92 112 C56 112 32 98 30 42 Z" fill="#fffaf5"/>
+    <ellipse cx="92" cy="42" rx="62" ry="18" fill="#f2dfd5"/>
+    <ellipse cx="92" cy="42" rx="54" ry="14" fill="#b67b5b"/>
+    <!-- Heart Latte Art -->
+    <path d="M92 50 C92 50 76 42 76 35 C76 31 80 28 84 28 C88 28 91 31 92 33 C93 31 96 28 100 28 C104 28 108 31 108 35 C108 42 92 50 92 50 Z" fill="#fff8f2"/>
+    <!-- Gentle Steam -->
+    <path d="M72 16 Q62 -6 76 -26" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+    <path d="M108 12 Q118 -10 104 -32" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Right Coffee Cup & Saucer -->
+  <g transform="translate(360, 385)">
+    <ellipse cx="95" cy="118" rx="88" ry="20" fill="#a87c6e" opacity="0.22" filter="url(#blurMild)"/>
+    <ellipse cx="92" cy="108" rx="84" ry="20" fill="#fffdfb"/>
+    <path d="M164 46 C194 46 194 88 158 88" fill="none" stroke="#fffdfb" stroke-width="10" stroke-linecap="round"/>
+    <path d="M34 40 L150 40 C148 94 126 108 92 108 C58 108 36 94 34 40 Z" fill="#fff0f5"/>
+    <ellipse cx="92" cy="40" rx="58" ry="17" fill="#f2dfd5"/>
+    <ellipse cx="92" cy="40" rx="50" ry="13" fill="#b67b5b"/>
+    <path d="M92 47 C92 47 78 40 78 34 C78 30 81 28 85 28 C88 28 91 30 92 32 C93 30 96 28 99 28 C103 28 106 30 106 34 C106 40 92 47 92 47 Z" fill="#fff8f2"/>
+  </g>
+
+  <!-- Croissant Plate -->
+  <g transform="translate(275, 488)">
+    <ellipse cx="90" cy="40" rx="84" ry="22" fill="#fffdfb"/>
+    <ellipse cx="88" cy="34" rx="48" ry="18" fill="#e6a76c"/>
+    <path d="M46 34 Q88 12 130 34" fill="none" stroke="#c98043" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Falling Petal Accents -->
+  <ellipse cx="145" cy="270" rx="9" ry="5" transform="rotate(28 145 270)" fill="#ffb7d2" opacity="0.8"/>
+  <ellipse cx="475" cy="235" rx="8" ry="4" transform="rotate(-35 475 235)" fill="#ffc9de" opacity="0.85"/>
+  <ellipse cx="670" cy="450" rx="10" ry="5" transform="rotate(15 670 450)" fill="#f7a8c4" opacity="0.75"/>
+</svg>

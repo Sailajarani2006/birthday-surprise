@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Personalized Birthday Surprise 🎁</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/create.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-pink"></div>
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-gold"></div>
+  </div>
+
+  <header class="builder-topbar">
+    <div class="container builder-topbar-inner">
+      <a href="/" class="glass-btn">← View PRIYAAA's Celebration</a>
+      <span class="section-pill">✨ Birthday Surprise Studio</span>
+    </div>
+  </header>
+
+  <main class="container builder-container">
+    <div class="section-header">
+      <span class="section-pill">🎁 Create & Share</span>
+      <h1 class="section-title">Design a Magical Birthday Page</h1>
+      <p class="section-subtitle">
+        Upload personal photos, write a heartfelt birthday letter, add timeline memories, and generate a unique shareable link to send to someone special.
+      </p>
+    </div>
+
+    <!-- Result Banner (Shown after creating or updating) -->
+    <section id="share-result-card" class="glass-card share-result-card hidden" aria-live="polite">
+      <div class="share-badge">🎉 Your Birthday Surprise Is Ready!</div>
+      <h2 class="share-heading">Share This Link With <span id="share-recipient-name" class="script-font highlight-name"></span></h2>
+      <div class="share-url-row">
+        <input type="text" id="share-url-input" readonly aria-label="Shareable birthday URL" />
+        <button type="button" id="copy-share-btn" class="glow-btn primary-btn">Copy Link 📋</button>
+        <a id="visit-share-link" href="/" class="glass-btn" target="_blank" rel="noopener">Open Page 🎂</a>
+      </div>
+      <p class="edit-link-note">
+        Save your private edit link to update photos or messages later:
+        <a id="private-edit-link" href="#">Edit Link</a>
+      </p>
+    </section>
+
+    <form id="builder-form" class="builder-form">
+      <!-- 1. BASICS -->
+      <section class="glass-card builder-card">
+        <h2 class="builder-card-title">1. Recipient & Welcome Message</h2>
+        <div class="form-grid two-col">
+          <label>
+            Birthday Person's Name *
+            <input type="text" id="f-recipient" required maxlength="50" placeholder="e.g., PRIYAAA" />
+          </label>
+          <label>
+            Your Name / Signature *
+            <input type="text" id="f-sender" required maxlength="50" placeholder="e.g., Your Best Friend" />
+          </label>
+          <label>
+            Custom Link Name (optional)
+            <input type="text" id="f-slug" maxlength="28" placeholder="e.g., happy-bday-priyaaa" />
+          </label>
+          <label>
+            Number of Cake Candles (1–9)
+            <input type="number" id="f-candles" min="1" max="9" value="5" />
+          </label>
+        </div>
+        <label>
+          Welcome Headline
+          <input type="text" id="f-headline" maxlength="120" value="A Special Day for Someone Special ❤️" />
+        </label>
+        <label>
+          Welcome Subtitle
+          <textarea id="f-subtitle" rows="2" maxlength="360">Every laugh we've shared, every quiet moment, and every dream ahead — today is all about celebrating the wonderful light you bring into this world.</textarea>
+        </label>
+        <label>
+          Birthday Cake Greeting & Wishes
+          <textarea id="f-wishes" rows="2" maxlength="380">Today the universe celebrates the day you arrived and made life brighter, softer, and infinitely more magical. Close your eyes, take a deep breath, and wish for everything your heart desires.</textarea>
+        </label>
+      </section>
+
+      <!-- 2. PHOTO UPLOADS & GALLERY -->
+      <section class="glass-card builder-card">
+        <div class="card-head-row">
+          <div>
+            <h2 class="builder-card-title">2. Memories Gallery & Photo Uploads</h2>
+            <p class="builder-card-hint">Upload personal photos directly from your device and customize their Polaroid or Memory Card captions.</p>
+          </div>
+          <label class="glow-btn primary-btn upload-trigger-btn">
+            <span>Upload Photos 📸</span>
+            <input type="file" id="gallery-file-input" accept="image/*" multiple hidden />
+          </label>
+        </div>
+
+        <div id="gallery-dropzone" class="upload-dropzone" tabindex="0">
+          <span>✨ Drag & drop photos here, or click <strong>Upload Photos 📸</strong> above</span>
+          <small id="upload-status-text">Supports JPG, PNG, WEBP, GIF, SVG (up to 15 MB each)</small>
+        </div>
+
+        <div id="gallery-builder-list" class="builder-items-grid"></div>
+      </section>
+
+      <!-- 3. TIMELINE MEMORIES -->
+      <section class="glass-card builder-card">
+        <div class="card-head-row">
+          <div>
+            <h2 class="builder-card-title">3. Our Beautiful Memories Timeline</h2>
+            <p class="builder-card-hint">Add special dates, stories, and photos along your timeline.</p>
+          </div>
+          <button type="button" id="add-timeline-btn" class="glass-btn">+ Add Timeline Memory</button>
+        </div>
+        <div id="timeline-builder-list" class="builder-stack"></div>
+      </section>
+
+      <!-- 4. PERSONAL BIRTHDAY LETTER -->
+      <section class="glass-card builder-card">
+        <h2 class="builder-card-title">4. Personal Birthday Letter</h2>
+        <div class="form-grid two-col">
+          <label>
+            Salutation (followed by recipient name)
+            <input type="text" id="f-salutation" maxlength="40" value="Dearest" />
+          </label>
+          <label>
+            Closing Line
+            <input type="text" id="f-closing" maxlength="80" value="With all my love, today and always," />
+          </label>
+        </div>
+        <label>
+          Heartfelt Letter Paragraphs (separate paragraphs with a blank line)
+          <textarea id="f-letter" rows="7">Happy Birthday to the person who makes ordinary days feel unforgettable. Thinking of you brings a warmth that no words can fully capture, yet today I wanted to try.
+
+Thank you for your kindness, your gentle strength, your contagious laughter, and the quiet magic you carry everywhere you go.
+
+As you step into this new chapter of your life, I hope every single dream you hold close finds its way to you.</textarea>
+        </label>
+      </section>
+
+      <!-- 5. SURPRISE BOX, MUSIC & FINAL WISH -->
+      <section class="glass-card builder-card">
+        <h2 class="builder-card-title">5. Surprise Gift Box, Music & Final Wish</h2>
+        <label>
+          Hidden Surprise Title
+          <input type="text" id="f-surprise-title" maxlength="90" value="A Keepsake Full of Love & Wishes 💖" />
+        </label>
+        <label>
+          Hidden Surprise Message
+          <textarea id="f-surprise-body" rows="3" maxlength="450">You deserve a year overflowing with spontaneous adventures, peaceful mornings, dreams coming true, and moments that leave your heart smiling!</textarea>
+        </label>
+
+        <div class="card-head-row" style="margin-top: 12px;">
+          <div>
+            <strong>Surprise Keepsake Photos</strong>
+            <p class="builder-card-hint">Upload up to 2 extra photos revealed inside the gift box.</p>
+          </div>
+          <label class="glass-btn upload-trigger-btn">
+            <span>Upload Surprise Photos 🎁</span>
+            <input type="file" id="surprise-file-input" accept="image/*" multiple hidden />
+          </label>
+        </div>
+        <div id="surprise-builder-list" class="builder-items-grid"></div>
+
+        <div class="music-upload-row">
+          <div>
+            <strong>Background Birthday Music (Optional MP3/WAV/OGG)</strong>
+            <p class="builder-card-hint" id="music-upload-status">Leave empty to use the built-in dreamy Music Box melody.</p>
+          </div>
+          <div class="music-upload-controls">
+            <label class="glass-btn upload-trigger-btn">
+              <span>Upload Song 🎵</span>
+              <input type="file" id="music-file-input" accept="audio/*" hidden />
+            </label>
+            <button type="button" id="clear-music-btn" class="mini-pill-btn hidden">Use Default Melody</button>
+          </div>
+        </div>
+
+        <label>
+          Final Screen Birthday Wish
+          <textarea id="f-final-quote" rows="2" maxlength="380">May your life always be filled with happiness, love, success and endless beautiful memories. You deserve all the happiness in the world. Happy Birthday! ❤️</textarea>
+        </label>
+      </section>
+
+      <div class="builder-submit-bar">
+        <p id="builder-error" class="builder-error hidden" role="alert"></p>
+        <button type="submit" id="publish-btn" class="glow-btn primary-btn">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span id="publish-btn-text">Generate Shareable Birthday Link 🎁</span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script defer src="/js/create.js"></script>
+</body>
+</html>
