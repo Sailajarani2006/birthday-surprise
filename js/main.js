@@ -868,7 +868,162 @@
         window.BIRTHDAY_CONFIG.music.customAudioUrl = remote.customAudioUrl;
       }
     }
+    mapped.loginGate = {
+      ...(mapped.loginGate || {}),
+      enabled: remote.loginEnabled !== false,
+      badge: remote.loginBadge || (mapped.loginGate && mapped.loginGate.badge) || "✨ Besties Only • Secret Birthday Club ✨",
+      title: remote.loginTitle || (mapped.loginGate && mapped.loginGate.title) || "Hey Bestie, Ready for Your Surprise?",
+      subtitle: remote.loginSubtitle || (mapped.loginGate && mapped.loginGate.subtitle) || "Our little friendship world is waiting inside — enter our secret code to unlock your memories, letter & gifts!",
+      passcode: remote.loginPasscode || (mapped.loginGate && mapped.loginGate.passcode) || "besties",
+      hint: remote.loginHint || (mapped.loginGate && mapped.loginGate.hint) || 'Try typing "besties" 💕',
+      friendshipQuote: remote.loginQuote || (mapped.loginGate && mapped.loginGate.friendshipQuote) || "Real girl friendship is endless hype, inside jokes, shared iced coffees, and cheering each other on forever.",
+    };
     return mapped;
+  }
+
+  function getLoginSessionKey() {
+    return `bestie_unlocked_${window.location.pathname || "home"}`;
+  }
+
+  function setupBestieLoginGate(forceShow = false) {
+    const overlay = document.getElementById("bestie-login-screen");
+    if (!overlay) return;
+
+    const gate = config.loginGate || {};
+    if (gate.enabled === false && !forceShow) {
+      overlay.classList.add("hidden");
+      document.body.classList.remove("login-locked");
+      return;
+    }
+
+    let alreadyUnlocked = false;
+    try {
+      alreadyUnlocked = sessionStorage.getItem(getLoginSessionKey()) === "1";
+    } catch (_) {
+      alreadyUnlocked = false;
+    }
+
+    if (alreadyUnlocked && !forceShow) {
+      overlay.classList.add("hidden");
+      document.body.classList.remove("login-locked");
+      return;
+    }
+
+    setText("login-badge", gate.badge || "✨ Besties Only • Secret Birthday Club ✨");
+    setText("login-title", gate.title || "Hey Bestie, Ready for Your Surprise?");
+    setText("login-recipient-name", config.recipientName);
+    setText("login-subtitle", gate.subtitle || "");
+    setText("login-friendship-quote", `"${gate.friendshipQuote || ""}"`);
+    setText("login-hint-text", gate.hint || 'Try typing "besties" 💕');
+    setText("login-btn-text", gate.buttonText || "Unlock Our Friendship World ✨");
+
+    const nameInput = document.getElementById("login-name-input");
+    const codeInput = document.getElementById("login-code-input");
+    const errMsg = document.getElementById("login-error-msg");
+    if (nameInput && !nameInput.value) {
+      nameInput.placeholder = `e.g., ${config.recipientName}`;
+    }
+    if (codeInput) codeInput.value = "";
+    if (errMsg) errMsg.classList.add("hidden");
+
+    overlay.classList.remove("hidden", "unlocking");
+    document.body.classList.add("login-locked");
+  }
+
+  function bindBestieLoginEvents() {
+    const overlay = document.getElementById("bestie-login-screen");
+    const card = overlay ? overlay.querySelector(".bestie-login-card") : null;
+    const form = document.getElementById("bestie-login-form");
+    const nameInput = document.getElementById("login-name-input");
+    const codeInput = document.getElementById("login-code-input");
+    const togglePwBtn = document.getElementById("toggle-login-code-btn");
+    const hintToggleBtn = document.getElementById("login-hint-toggle");
+    const hintText = document.getElementById("login-hint-text");
+    const errMsg = document.getElementById("login-error-msg");
+    const replayBtn = document.getElementById("replay-login-btn");
+
+    if (togglePwBtn && codeInput) {
+      togglePwBtn.addEventListener("click", () => {
+        const isPw = codeInput.type === "password";
+        codeInput.type = isPw ? "text" : "password";
+        togglePwBtn.textContent = isPw ? "🙈" : "👁️";
+      });
+    }
+
+    if (hintToggleBtn && hintText) {
+      hintToggleBtn.addEventListener("click", () => {
+        hintText.classList.toggle("hidden");
+      });
+    }
+
+    if (form && overlay) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const enteredName = nameInput ? nameInput.value.trim() : "";
+        const enteredCode = codeInput ? codeInput.value.trim().toLowerCase() : "";
+        const expectedCode = ((config.loginGate && config.loginGate.passcode) || "besties")
+          .trim()
+          .toLowerCase();
+
+        if (!enteredName) {
+          if (errMsg) {
+            errMsg.textContent = "Please enter your sweet name first 🌸";
+            errMsg.classList.remove("hidden");
+          }
+          if (card) {
+            card.classList.remove("shake");
+            void card.offsetWidth;
+            card.classList.add("shake");
+          }
+          return;
+        }
+
+        if (enteredCode !== expectedCode) {
+          if (errMsg) {
+            errMsg.textContent = 'Almost there bestie! Check "Need a hint?" below 💕';
+            errMsg.classList.remove("hidden");
+          }
+          if (card) {
+            card.classList.remove("shake");
+            void card.offsetWidth;
+            card.classList.add("shake");
+          }
+          return;
+        }
+
+        if (errMsg) errMsg.classList.add("hidden");
+        try {
+          sessionStorage.setItem(getLoginSessionKey(), "1");
+        } catch (_) {}
+
+        window.birthdayAudio.startMusic();
+        window.birthdayAudio.playSparkle();
+        window.celebrationEffects.burst({
+          x: window.innerWidth / 2,
+          y: window.innerHeight * 0.45,
+          count: 110,
+          includeHearts: true,
+          spread: 12,
+        });
+
+        overlay.classList.add("unlocking");
+        document.body.classList.remove("login-locked");
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 620);
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        try {
+          sessionStorage.removeItem(getLoginSessionKey());
+        } catch (_) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setupBestieLoginGate(true);
+      });
+    }
   }
 
   async function loadRemoteCelebrationIfNeeded() {
@@ -893,16 +1048,19 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
     if (window.location.protocol === "file:") {
       document.querySelectorAll(".server-only").forEach((el) => el.classList.add("hidden"));
     }
     hydratePage();
     bindEvents();
+    bindBestieLoginEvents();
     setupAudioDock();
     setupNavigationTracking();
     setupPersonalizer();
     observeScrollReveals();
-    loadRemoteCelebrationIfNeeded();
+    setupBestieLoginGate(false);
+    await loadRemoteCelebrationIfNeeded();
+    setupBestieLoginGate(false);
   });
 })();

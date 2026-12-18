@@ -205,4 +205,20 @@ window.BIRTHDAY_CONFIG = {
     defaultVolume: 0.45,
     trackLabel: "Dreamy Music Box — Happy Birthday",
   },
+
+  // 10. Girl-Friendships Secret Login Page
+  loginGate: {
+    enabled: true,
+    badge: "✨ Besties Only • Secret Birthday Club ✨",
+    title: "Hey Bestie, Ready for Your Surprise?",
+    subtitle:
+      "Our little friendship world is waiting inside — enter our secret code to unlock your memories, letter & gifts!",
+    passcode: "besties",
+    hint: 'Try typing "besties" 💕',
+    friendshipQuote:
+      "Real girl friendship is endless hype, inside jokes, shared iced coffees, and cheering each other on forever.",
+    buttonText: "Unlock Our Friendship World ✨",
+    stickers: ["Soul Sisters 💕", "Forever Besties 🌸", "Partners in Crime ✨"],
+    illustration: "assets/images/besties-login.jpg",
+  },
 };

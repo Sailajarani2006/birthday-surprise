@@ -266,6 +266,13 @@
       document.getElementById("f-surprise-title").value = celebration.surpriseTitle || "";
       document.getElementById("f-surprise-body").value = celebration.surpriseBody || "";
       document.getElementById("f-final-quote").value = celebration.finalQuote || "";
+      document.getElementById("f-login-enabled").checked = celebration.loginEnabled !== false;
+      document.getElementById("f-login-passcode").value = celebration.loginPasscode || "besties";
+      document.getElementById("f-login-hint").value =
+        celebration.loginHint || 'Try typing "besties" 💕';
+      document.getElementById("f-login-quote").value =
+        celebration.loginQuote ||
+        "Real girl friendship is endless hype, inside jokes, shared iced coffees, and cheering each other on forever.";
 
       if (Array.isArray(celebration.galleryItems)) {
         state.galleryItems = celebration.galleryItems;
@@ -412,6 +419,10 @@
           ],
           finalQuote: document.getElementById("f-final-quote").value.trim(),
           customAudioUrl: state.customAudioUrl,
+          loginEnabled: document.getElementById("f-login-enabled").checked,
+          loginPasscode: document.getElementById("f-login-passcode").value.trim() || "besties",
+          loginHint: document.getElementById("f-login-hint").value.trim(),
+          loginQuote: document.getElementById("f-login-quote").value.trim(),
         };
 
         try {

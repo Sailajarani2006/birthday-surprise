@@ -33,6 +33,108 @@
   <!-- Global Celebration Confetti & Hearts Canvas -->
   <canvas id="celebration-canvas" aria-hidden="true"></canvas>
 
+  <!-- ===================================================================== -->
+  <!-- 0. GIRL FRIENDSHIPS SECRET LOGIN SCREEN                               -->
+  <!-- ===================================================================== -->
+  <section
+    id="bestie-login-screen"
+    class="bestie-login-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-title"
+  >
+    <div class="login-petals" aria-hidden="true">
+      <span>🌸</span><span>💕</span><span>✦</span><span>🦋</span><span>🌸</span><span>💖</span>
+    </div>
+
+    <div class="bestie-login-card glass-card">
+      <!-- Left: Girl Friendships Illustration & Friendship Stickers -->
+      <div class="login-visual-pane">
+        <div class="login-sticker sticker-top">Soul Sisters 💕</div>
+        <div class="login-sticker sticker-bottom">Forever Besties 🌸</div>
+        <div class="login-art-frame">
+          <img
+            id="login-art-img"
+            src="assets/images/besties-login.jpg"
+            alt="Two best friends walking together under pastel cherry blossoms"
+          />
+        </div>
+        <blockquote class="login-friendship-quote" id="login-friendship-quote">
+          "Real girl friendship is endless hype, inside jokes, shared iced coffees, and cheering each other on forever."
+        </blockquote>
+        <div class="login-mini-tags">
+          <span>☕ Coffee Dates</span>
+          <span>📸 Polaroids</span>
+          <span>✨ Endless Hype</span>
+        </div>
+      </div>
+
+      <!-- Right: Secret Bestie Login Form -->
+      <div class="login-form-pane">
+        <span class="section-pill login-badge" id="login-badge">
+          ✨ Besties Only • Secret Birthday Club ✨
+        </span>
+        <h2 class="login-title" id="login-title">
+          Hey Bestie, Ready for Your Surprise?
+        </h2>
+        <p class="login-for-tag">
+          Specially unlocked for <strong id="login-recipient-name" class="script-font highlight-name">PRIYAAA</strong> 💖
+        </p>
+        <p class="login-subtitle" id="login-subtitle">
+          Our little friendship world is waiting inside — enter our secret code to unlock your memories, letter &amp; gifts!
+        </p>
+
+        <form id="bestie-login-form" class="bestie-login-form" novalidate>
+          <label class="login-field">
+            <span>Your Sweet Name 🌸</span>
+            <input
+              type="text"
+              id="login-name-input"
+              autocomplete="name"
+              placeholder="Enter your name..."
+              required
+            />
+          </label>
+
+          <label class="login-field">
+            <span>Secret Bestie Passcode 🔑</span>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="login-code-input"
+                autocomplete="off"
+                placeholder="Enter secret code..."
+                required
+              />
+              <button
+                type="button"
+                id="toggle-login-code-btn"
+                class="toggle-pw-btn"
+                aria-label="Show or hide passcode"
+              >
+                👁️
+              </button>
+            </div>
+          </label>
+
+          <div class="login-hint-row">
+            <button type="button" id="login-hint-toggle" class="hint-link-btn">
+              Need a hint? 💡
+            </button>
+            <span id="login-hint-text" class="login-hint-text hidden"></span>
+          </div>
+
+          <p id="login-error-msg" class="login-error-msg hidden" role="alert"></p>
+
+          <button type="submit" id="login-submit-btn" class="glow-btn primary-btn login-submit-btn">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span id="login-btn-text">Unlock Our Friendship World ✨</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -408,6 +510,10 @@
             Crafted for <span id="footer-name">PRIYAAA</span> •
             <button id="open-personalize-btn" class="footer-link-btn" type="button">
               ✨ Personalize Names & Message
+            </button>
+            •
+            <button id="replay-login-btn" class="footer-link-btn" type="button">
+              🔐 Replay Login Screen
             </button>
             <span class="server-only">
               •
