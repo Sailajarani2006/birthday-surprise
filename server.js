@@ -141,6 +141,10 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ error: "Internal server error." });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`Birthday Celebration Web App running at http://localhost:${PORT}`);
 });
+
+// Prevent intermittent 502 Bad Gateway errors behind Render's reverse proxy
+server.keepAliveTimeout = 120 * 1000;
+server.headersTimeout = 120 * 1000;
