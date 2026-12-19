@@ -168,3 +168,22 @@
     height: 14px;
   }
 }
+
+@keyframes catWallpaperDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 250px 250px;
+  }
+}
+
+@keyframes catFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--cat-rot, -4deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(calc(var(--cat-rot, -4deg) * -0.5));
+  }
+}

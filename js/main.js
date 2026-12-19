@@ -874,8 +874,8 @@
       badge: remote.loginBadge || (mapped.loginGate && mapped.loginGate.badge) || "✨ Besties Only • Secret Birthday Club ✨",
       title: remote.loginTitle || (mapped.loginGate && mapped.loginGate.title) || "Hey Bestie, Ready for Your Surprise?",
       subtitle: remote.loginSubtitle || (mapped.loginGate && mapped.loginGate.subtitle) || "Our little friendship world is waiting inside — enter our secret code to unlock your memories, letter & gifts!",
-      passcode: remote.loginPasscode || (mapped.loginGate && mapped.loginGate.passcode) || "besties",
-      hint: remote.loginHint || (mapped.loginGate && mapped.loginGate.hint) || 'Try typing "besties" 💕',
+      passcode: remote.loginPasscode || (mapped.loginGate && mapped.loginGate.passcode) || "priya20",
+      hint: remote.loginHint || (mapped.loginGate && mapped.loginGate.hint) || "Your name + 20 💕",
       friendshipQuote: remote.loginQuote || (mapped.loginGate && mapped.loginGate.friendshipQuote) || "Real girl friendship is endless hype, inside jokes, shared iced coffees, and cheering each other on forever.",
     };
     return mapped;
@@ -914,7 +914,7 @@
     setText("login-recipient-name", config.recipientName);
     setText("login-subtitle", gate.subtitle || "");
     setText("login-friendship-quote", `"${gate.friendshipQuote || ""}"`);
-    setText("login-hint-text", gate.hint || 'Try typing "besties" 💕');
+    setText("login-hint-text", gate.hint || "Your name + 20 💕");
     setText("login-btn-text", gate.buttonText || "Unlock Our Friendship World ✨");
 
     const nameInput = document.getElementById("login-name-input");
@@ -961,7 +961,7 @@
         e.preventDefault();
         const enteredName = nameInput ? nameInput.value.trim() : "";
         const enteredCode = codeInput ? codeInput.value.trim().toLowerCase() : "";
-        const expectedCode = ((config.loginGate && config.loginGate.passcode) || "besties")
+        const expectedCode = ((config.loginGate && config.loginGate.passcode) || "priya20")
           .trim()
           .toLowerCase();
 

@@ -213,8 +213,8 @@ window.BIRTHDAY_CONFIG = {
     title: "Hey Bestie, Ready for Your Surprise?",
     subtitle:
       "Our little friendship world is waiting inside — enter our secret code to unlock your memories, letter & gifts!",
-    passcode: "besties",
-    hint: 'Try typing "besties" 💕',
+    passcode: "priya20",
+    hint: "Your name + 20 💕",
     friendshipQuote:
       "Real girl friendship is endless hype, inside jokes, shared iced coffees, and cheering each other on forever.",
     buttonText: "Unlock Our Friendship World ✨",

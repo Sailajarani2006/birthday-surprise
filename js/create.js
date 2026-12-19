@@ -267,9 +267,9 @@
       document.getElementById("f-surprise-body").value = celebration.surpriseBody || "";
       document.getElementById("f-final-quote").value = celebration.finalQuote || "";
       document.getElementById("f-login-enabled").checked = celebration.loginEnabled !== false;
-      document.getElementById("f-login-passcode").value = celebration.loginPasscode || "besties";
+      document.getElementById("f-login-passcode").value = celebration.loginPasscode || "priya20";
       document.getElementById("f-login-hint").value =
-        celebration.loginHint || 'Try typing "besties" 💕';
+        celebration.loginHint || "Your name + 20 💕";
       document.getElementById("f-login-quote").value =
         celebration.loginQuote ||
         "Real girl friendship is endless hype, inside jokes, shared iced coffees, and cheering each other on forever.";
@@ -420,7 +420,7 @@
           finalQuote: document.getElementById("f-final-quote").value.trim(),
           customAudioUrl: state.customAudioUrl,
           loginEnabled: document.getElementById("f-login-enabled").checked,
-          loginPasscode: document.getElementById("f-login-passcode").value.trim() || "besties",
+          loginPasscode: document.getElementById("f-login-passcode").value.trim() || "priya20",
           loginHint: document.getElementById("f-login-hint").value.trim(),
           loginQuote: document.getElementById("f-login-quote").value.trim(),
         };

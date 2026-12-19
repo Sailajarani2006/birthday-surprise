@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+  <!-- Kitten 1: Happy Pastel Kitty with Pink Cheeks -->
+  <g transform="translate(36, 36)" opacity="0.82">
+    <!-- Ears -->
+    <polygon points="10,20 16,2 28,15" fill="#fff9fb" stroke="#e4a9c4" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="48,15 60,2 66,20" fill="#fff9fb" stroke="#e4a9c4" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="14,17 17,7 24,15" fill="#ffd1e3"/>
+    <polygon points="52,15 59,7 62,17" fill="#ffd1e3"/>
+    <!-- Head -->
+    <ellipse cx="38" cy="34" rx="28" ry="22" fill="#fff9fb" stroke="#e4a9c4" stroke-width="2"/>
+    <!-- Eyes & Blush -->
+    <circle cx="27" cy="33" r="2.8" fill="#6b4b60"/>
+    <circle cx="49" cy="33" r="2.8" fill="#6b4b60"/>
+    <ellipse cx="21" cy="38" rx="4.5" ry="2.5" fill="#ffb8d2" opacity="0.75"/>
+    <ellipse cx="55" cy="38" rx="4.5" ry="2.5" fill="#ffb8d2" opacity="0.75"/>
+    <!-- Nose & Smile -->
+    <polygon points="38,37 35.5,34.5 40.5,34.5" fill="#f285ae"/>
+    <path d="M34 40 Q38 43 38 38 Q38 43 42 40" fill="none" stroke="#6b4b60" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Whiskers -->
+    <path d="M12 34 L3 32 M12 39 L3 40 M64 34 L73 32 M64 39 L73 40" stroke="#dfb5cb" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Tiny Heart -->
+    <path d="M62 8 C62 8 56 4 56 1 C56 -1 58 -2.5 60 -2.5 C61 -2.5 62 -1.5 62 -0.5 C62 -1.5 63 -2.5 64 -2.5 C66 -2.5 68 -1 68 1 C68 4 62 8 62 8 Z" fill="#f89bc0"/>
+  </g>
+
+  <!-- Kitten 2: Sleepy Lavender Kitty with Party Hat -->
+  <g transform="translate(154, 146)" opacity="0.82">
+    <!-- Tiny Party Hat -->
+    <polygon points="38,-6 29,14 47,14" fill="#f3d58d" stroke="#d4af37" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="38" cy="-8" r="3.5" fill="#ff9ec4"/>
+    <!-- Ears -->
+    <polygon points="12,22 18,6 28,16" fill="#f7f0ff" stroke="#c3a6eb" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="48,16 58,6 64,22" fill="#f7f0ff" stroke="#c3a6eb" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Head -->
+    <ellipse cx="38" cy="34" rx="26" ry="20" fill="#f7f0ff" stroke="#c3a6eb" stroke-width="2"/>
+    <!-- Happy Closed Eyes -->
+    <path d="M23 33 Q27 29 31 33" fill="none" stroke="#6b4b60" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M45 33 Q49 29 53 33" fill="none" stroke="#6b4b60" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="21" cy="38" rx="4" ry="2.2" fill="#ffc2d9" opacity="0.8"/>
+    <ellipse cx="55" cy="38" rx="4" ry="2.2" fill="#ffc2d9" opacity="0.8"/>
+    <path d="M35 39 Q38 42 41 39" fill="none" stroke="#6b4b60" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cute Paw Prints -->
+  <g fill="#f4b6d2" opacity="0.65" transform="translate(178, 42) rotate(18)">
+    <ellipse cx="14" cy="18" rx="8" ry="6.5"/>
+    <circle cx="6" cy="8" r="3"/>
+    <circle cx="14" cy="5" r="3"/>
+    <circle cx="22" cy="8" r="3"/>
+  </g>
+  <g fill="#d5bdf9" opacity="0.65" transform="translate(46, 174) rotate(-20)">
+    <ellipse cx="14" cy="18" rx="8" ry="6.5"/>
+    <circle cx="6" cy="8" r="3"/>
+    <circle cx="14" cy="5" r="3"/>
+    <circle cx="22" cy="8" r="3"/>
+  </g>
+
+  <!-- Sparkles & Hearts -->
+  <path d="M132 108 L134 114 L140 116 L134 118 L132 124 L130 118 L124 116 L130 114 Z" fill="#e6be53" opacity="0.72"/>
+  <path d="M225 104 L226.5 108.5 L231 110 L226.5 111.5 L225 116 L223.5 111.5 L219 110 L223.5 108.5 Z" fill="#e6be53" opacity="0.65"/>
+  <path d="M25 130 C25 130 18 125 18 121 C18 118.5 20 117 22.2 117 C23.5 117 24.5 118 25 119 C25.5 118 26.5 117 27.8 117 C30 117 32 118.5 32 121 C32 125 25 130 25 130 Z" fill="#ffa8cb" opacity="0.65"/>
+</svg>
